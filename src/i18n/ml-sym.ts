@@ -1,0 +1,20 @@
+/* Names of the symptoms added later. */
+export const mlSym = {
+  'symptom.pelvicPain': 'അടിവയറ്റിൽ വേദന',
+  'symptom.jointPain': 'സന്ധിവേദന',
+  'symptom.muscleAches': 'പേശിവേദന',
+  'symptom.appetiteChange': 'വിശപ്പിലെ മാറ്റം',
+  'symptom.brainFog': 'ശ്രദ്ധക്കുറവ്, മറവി',
+  'symptom.hotFlush': 'ദേഹത്ത് പെട്ടെന്ന് ചൂട്',
+  'symptom.nightSweats': 'രാത്രി വിയർപ്പ്',
+  'symptom.palpitations': 'നെഞ്ചിടിപ്പ്',
+  'symptom.greasyHair': 'എണ്ണമയമുള്ള മുടി',
+  'symptom.drySkin': 'വരണ്ട ചർമ്മം, ചൊറിച്ചിൽ',
+  'symptom.hairThinning': 'മുടി കൊഴിച്ചിൽ',
+  'symptom.vaginalDryness': 'യോനിയിൽ വരൾച്ച',
+  'symptom.itching': 'ചൊറിച്ചിൽ, നീറ്റൽ',
+  'symptom.painPeeing': 'മൂത്രമൊഴിക്കുമ്പോൾ വേദന',
+  'symptom.peeOften': 'കൂടെക്കൂടെ മൂത്രമൊഴിക്കൽ',
+  'symptom.urineLeak': 'മൂത്രം അറിയാതെ പോകൽ',
+  'symptom.painfulSex': 'ബന്ധപ്പെടുമ്പോൾ വേദന',
+} as const;

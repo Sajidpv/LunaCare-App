@@ -1,0 +1,218 @@
+:root {
+  color-scheme: light;
+  --bg: #fff0f5;
+  --surface: #ffffff;
+  --sunk: #fce0ea;
+  --ink: #3d1630;
+  --muted: #7a4a66;
+  --line: #f2c4d6;
+  --control: #a86a86;
+  --primary: #b0246b;
+  --on-primary: #ffffff;
+  --period: #a5102a;
+  --on-period: #ffffff;
+  --period-soft: #f9d0d6;
+  --fertile: #cdefe0;
+  --fertile-ink: #155c46;
+  --warn: #ffe3a3;
+  --warn-ink: #5a3d00;
+  --petal: #ffc4dc;
+  --shadow: 0 8px 20px -14px rgb(176 36 107 / 0.55);
+
+  --font: 'Anek Malayalam Variable', 'Noto Sans Malayalam', system-ui, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --gutter: 20px;
+  --content: 560px;
+
+  --radius-cell: 12px;
+  --radius-control: 16px;
+  --radius-panel: 20px;
+  --radius-sheet: 24px;
+  --radius-pill: 999px;
+  --font-head: 'Baloo Chettan 2 Variable', 'Anek Malayalam Variable', system-ui, sans-serif;
+  --tap: 48px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #241019;
+    --surface: #33182a;
+    --sunk: #1a0a12;
+    --ink: #fbe7f0;
+    --muted: #d3a9bf;
+    --line: #552b44;
+    --control: #a8748f;
+    --primary: #ff9cc6;
+    --on-primary: #3d0722;
+    --period: #ff6b6b;
+    --on-period: #3a0008;
+    --period-soft: #5a2028;
+    --fertile: #1f4a3b;
+    --fertile-ink: #bdebd8;
+    --warn: #4f3b0c;
+    --warn-ink: #ffdf94;
+    --petal: #7a2b55;
+    --shadow: 0 8px 20px -14px rgb(0 0 0 / 0.7);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #241019;
+  --surface: #33182a;
+  --sunk: #1a0a12;
+  --ink: #fbe7f0;
+  --muted: #d3a9bf;
+  --line: #552b44;
+  --control: #a8748f;
+  --primary: #ff9cc6;
+  --on-primary: #3d0722;
+  --period: #ff6b6b;
+  --on-period: #3a0008;
+  --period-soft: #5a2028;
+  --fertile: #1f4a3b;
+  --fertile-ink: #bdebd8;
+  --warn: #4f3b0c;
+  --warn-ink: #ffdf94;
+  --petal: #7a2b55;
+  --shadow: 0 8px 20px -14px rgb(0 0 0 / 0.7);
+}
+
+/* Section colour scopes (lib/section.ts): ground and action colours only. */
+:root[data-section='pcos'] { --bg: #f5f0ff; --surface: #ffffff; --sunk: #e9dffc; --line: #d6c6f3; --primary: #6a3fb5; --on-primary: #ffffff; }
+:root[data-section='pregnancy'] { --bg: #fff3ea; --surface: #ffffff; --sunk: #fce4d3; --line: #f0cdb4; --primary: #a8481c; --on-primary: #ffffff; }
+:root[data-section='first'] { --bg: #edf9f8; --surface: #ffffff; --sunk: #d6f0ee; --line: #b8dedc; --primary: #0f6f70; --on-primary: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-section='pcos'] { --bg: #1c1230; --surface: #2a1d45; --sunk: #130b23; --line: #46346b; --primary: #c8aeff; --on-primary: #2a0f5c; }
+  :root:not([data-theme='light'])[data-section='pregnancy'] { --bg: #281408; --surface: #391f10; --sunk: #1c0d04; --line: #5e3822; --primary: #ffb48a; --on-primary: #461a02; }
+  :root:not([data-theme='light'])[data-section='first'] { --bg: #0b2122; --surface: #143233; --sunk: #061718; --line: #27504f; --primary: #86dcda; --on-primary: #063334; }
+}
+:root[data-theme='dark'][data-section='pcos'] { --bg: #1c1230; --surface: #2a1d45; --sunk: #130b23; --line: #46346b; --primary: #c8aeff; --on-primary: #2a0f5c; }
+:root[data-theme='dark'][data-section='pregnancy'] { --bg: #281408; --surface: #391f10; --sunk: #1c0d04; --line: #5e3822; --primary: #ffb48a; --on-primary: #461a02; }
+:root[data-theme='dark'][data-section='first'] { --bg: #0b2122; --surface: #143233; --sunk: #061718; --line: #27504f; --primary: #86dcda; --on-primary: #063334; }
+
+/* Discreet mode. The higher specificity beats both theme blocks. */
+:root:root[data-discreet] {
+  --period: var(--primary);
+  --on-period: var(--on-primary);
+  --period-soft: var(--sunk);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.5625 var(--font);
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+:lang(ml) body,
+body:lang(ml) {
+  line-height: 1.6875;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Type roles */
+.statement {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.title {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  line-height: 1.3333;
+  font-weight: 700;
+}
+
+.heading {
+  font-family: var(--font-head);
+  font-size: 1.1875rem;
+  line-height: 1.4444;
+  font-weight: 600;
+}
+
+.small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 450;
+}
+
+.figure {
+  font-size: 1.0625rem;
+  line-height: 1.2941;
+  font-weight: 550;
+  font-stretch: 85%;
+  font-variant-numeric: tabular-nums;
+}
+
+:lang(ml) .statement {
+  font-size: 1.6875rem;
+  line-height: 1.4074;
+}
+
+:lang(ml) .title {
+  font-size: 1.3125rem;
+  line-height: 1.4286;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+h1, h2, h3, p { margin-block: 0; }
+/* Long Malayalam words may break rather than push the page sideways at large text sizes. */
+body { overflow-wrap: anywhere; }
+h1, h2, h3 { font-family: var(--font-head); }
+h1, h2, h3, p, button, td, th { overflow-wrap: break-word; }
+[hidden] { display: none !important; }
+
+/* The motif stays out of discreet mode. */
+:root[data-discreet] [data-blossom] { display: none; }
+
+/* While the app is in the background, so the app-switcher picture is blank. */
+html[data-away] body,
+html[data-away] dialog { visibility: hidden; }
+
+@page { size: A4; margin: 14mm; }
+@media print {
+  :root:root:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --sunk: #ffffff;
+    --ink: #000000;
+    --muted: #333333;
+    --line: #999999;
+    --control: #555555;
+    --shadow: none;
+  }
+  body { font-size: 10.5pt; line-height: 1.35; }
+  [data-noprint] { display: none !important; }
+}

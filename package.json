@@ -1,0 +1,39 @@
+{
+  "name": "lunacare",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "NEXT_TELEMETRY_DISABLED=1 next dev",
+    "build": "NEXT_TELEMETRY_DISABLED=1 next build && node scripts/postbuild.mjs",
+    "icons": "node scripts/icons.mjs",
+    "typecheck": "NEXT_TELEMETRY_DISABLED=1 next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "test": "npm run test:ist && npm run test:la && npm run test:kiri",
+    "test:ist": "TZ=Asia/Kolkata vitest run",
+    "test:la": "TZ=America/Los_Angeles vitest run",
+    "test:kiri": "TZ=Pacific/Kiritimati vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-malayalam": "^5.3.1",
+    "@fontsource-variable/baloo-chettan-2": "^5.3.1",
+    "lucide-react": "^1.94.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "fake-indexeddb": "^6.2.9",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0",
+    "vitest": "^5.1.2"
+  }
+}

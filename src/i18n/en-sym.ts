@@ -1,0 +1,20 @@
+/* Names of the symptoms added later. */
+export const enSym = {
+  'symptom.pelvicPain': 'Pelvic pain',
+  'symptom.jointPain': 'Joint pain',
+  'symptom.muscleAches': 'Muscle aches',
+  'symptom.appetiteChange': 'Change in appetite',
+  'symptom.brainFog': 'Hard to focus or remember',
+  'symptom.hotFlush': 'Hot flushes',
+  'symptom.nightSweats': 'Night sweats',
+  'symptom.palpitations': 'Palpitations',
+  'symptom.greasyHair': 'Greasy hair',
+  'symptom.drySkin': 'Dry or itchy skin',
+  'symptom.hairThinning': 'Hair thinning',
+  'symptom.vaginalDryness': 'Vaginal dryness',
+  'symptom.itching': 'Itching or soreness',
+  'symptom.painPeeing': 'Pain when passing urine',
+  'symptom.peeOften': 'Passing urine often',
+  'symptom.urineLeak': 'Urine leaks',
+  'symptom.painfulSex': 'Painful sex',
+} as const;
