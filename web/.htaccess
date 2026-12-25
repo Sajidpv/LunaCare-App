@@ -1,0 +1,66 @@
+# Apache. Needs AllowOverride All (or FileInfo, Options, AuthConfig and Limit).
+# {{CSP}} is filled in by tool/postbuild.dart.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset utf-8
+ServerSignature Off
+
+<IfModule mod_mime.c>
+  AddType application/wasm .wasm
+  AddType application/manifest+json .webmanifest
+  AddType font/ttf .ttf
+  AddType text/javascript .js .mjs
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # The PIN and offline use need https. Localhost is left alone.
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Hidden files (.git, .env and so on) are refused, except what certificates need.
+  RewriteRule (^|/)\.(?!well-known/) - [F]
+  RewriteRule \.(bak|sql|log|sh|ini|config|map|symbols|yaml|lock)$ - [F,NC]
+
+  # Real files are served as they are.
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # The app's own addresses, with or without the last slash. Must match lib/app/routes.dart.
+  RewriteRule ^(calendar|cycles|kit|settings|about|learn|cup|daily|doctor|food|movement|signs|visits|contacts|method|welcome|weeks|weeks/(checks|food|labour|moves|timer))/?$ /index.html [L]
+  RewriteRule ^403/?$ - [F]
+</IfModule>
+
+# Anything else: a true 404 or 403 answer, whose page is the app's own.
+ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "{{CSP}}; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+  Header always unset X-Powered-By
+
+  # File names do not change between versions, so the browser asks each time (the answer is
+  # usually "not changed"). Offline use and speed come from sw.js.
+  Header set Cache-Control "no-cache"
+  <FilesMatch "\.(ttf|png|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/wasm application/manifest+json image/svg+xml font/ttf
+</IfModule>
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript application/javascript application/json application/wasm application/manifest+json image/svg+xml font/ttf
+</IfModule>

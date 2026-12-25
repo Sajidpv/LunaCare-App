@@ -1,0 +1,202 @@
+{
+  "D1": [
+    "lib/domain/cycle/estimate.dart",
+    "lib/domain/cycle/clash.dart",
+    "lib/domain/cycle/gap.dart",
+    "lib/domain/cycle/patterns.dart",
+    "lib/domain/cycle/periods.dart",
+    "lib/domain/cycle/pregnancy.dart",
+    "lib/domain/cycle/status.dart",
+    "lib/domain/cycle/chance.dart",
+    "lib/domain/cycle/flags.dart",
+    "lib/domain/cycle/method.dart",
+    "lib/domain/health.dart",
+    "lib/domain/first_period.dart",
+    "lib/domain/pregnancy/weeks.dart",
+    "test/domain/d1/**"
+  ],
+  "D2": [
+    "lib/domain/medicines.dart",
+    "lib/domain/ics.dart",
+    "lib/domain/kit.dart",
+    "lib/domain/movement.dart",
+    "lib/domain/symptoms.dart",
+    "lib/domain/visits.dart",
+    "lib/domain/insights.dart",
+    "lib/domain/bodysigns.dart",
+    "test/domain/d2/**"
+  ],
+  "D3": [
+    "lib/data/validate.dart",
+    "lib/data/backup.dart",
+    "test/domain/d3/**"
+  ],
+  "P": [
+    "lib/platform/device_native.dart",
+    "android/app/src/main/kotlin/**",
+    "ios/Runner/AppDelegate.swift",
+    "ios/Runner/SceneDelegate.swift",
+    "ios/Runner/Info.plist",
+    "lib/data/db/native_db.dart",
+    "test/features/p/**"
+  ],
+  "D4": [
+    "lib/domain/daily.dart",
+    "lib/domain/checkin.dart",
+    "lib/domain/products.dart",
+    "lib/domain/contra.dart",
+    "lib/domain/changes.dart",
+    "lib/domain/family.dart",
+    "test/domain/d4/**"
+  ],
+  "D5": [
+    "lib/domain/summary.dart",
+    "lib/domain/care_summary.dart",
+    "lib/domain/pregnancy/checks.dart",
+    "lib/domain/pregnancy/movements.dart",
+    "lib/domain/pregnancy/tightenings.dart",
+    "test/domain/d5/**"
+  ],
+  "U1": [
+    "lib/features/shared/sex_fields.dart",
+    "lib/features/shared/day_log.dart",
+    "lib/features/shared/period_save.dart",
+    "lib/features/shared/period_sheet.dart",
+    "lib/features/shared/log_sheet.dart",
+    "lib/features/shared/symptom_field.dart",
+    "test/features/u1/**"
+  ],
+  "U2": [
+    "lib/features/today/today_page.dart",
+    "lib/features/today/today_view_model.dart",
+    "lib/features/today/cards/cycle_home.dart",
+    "lib/features/today/cards/cycle_ring.dart",
+    "lib/features/today/cards/weave.dart",
+    "test/features/u2/**"
+  ],
+  "U3": [
+    "lib/features/calendar/calendar_page.dart",
+    "lib/features/calendar/calendar_view_model.dart",
+    "lib/features/calendar/month_grid.dart",
+    "lib/features/calendar/day_actions.dart",
+    "lib/features/calendar/timeline.dart",
+    "lib/features/calendar/chance_view.dart",
+    "lib/features/calendar/outlook_card.dart",
+    "lib/features/calendar/plan_sheet.dart",
+    "test/features/u3/**"
+  ],
+  "U4": [
+    "lib/features/daily/**",
+    "lib/features/today/quick_sheet.dart",
+    "lib/features/today/cards/check_in_card.dart",
+    "lib/features/today/cards/today_list.dart",
+    "lib/features/today/cards/preset_offer.dart",
+    "lib/features/today/entry_sheet.dart",
+    "lib/features/today/preset_sheet.dart",
+    "test/features/u4/**"
+  ],
+  "U5": [
+    "lib/features/cycles/**",
+    "lib/features/shared/line_chart.dart",
+    "test/features/u5/**"
+  ],
+  "U6": [
+    "lib/features/kit/kit_page.dart",
+    "lib/features/kit/kit_view_model.dart",
+    "lib/features/kit/medicine_sheet.dart",
+    "lib/features/kit/pack.dart",
+    "lib/features/kit/what_i_use.dart",
+    "lib/features/kit/kit_products.dart",
+    "lib/features/kit/change_sheet.dart",
+    "test/features/u6/**"
+  ],
+  "U7": [
+    "lib/features/cup/**",
+    "lib/features/learn/**",
+    "lib/features/food/**",
+    "lib/features/movement/**",
+    "lib/features/shared/guide.dart",
+    "lib/features/today/cards/product_status.dart",
+    "lib/features/today/cards/cup_card.dart",
+    "test/features/u7/**"
+  ],
+  "U8": [
+    "lib/features/method/**",
+    "lib/features/today/cards/method_today.dart",
+    "lib/features/settings/views/sex_settings.dart",
+    "lib/features/shared/pin_ask.dart",
+    "test/features/u8/**"
+  ],
+  "U9": [
+    "lib/features/signs/**",
+    "lib/features/today/cards/trackers.dart",
+    "lib/features/today/cards/tracker_sheet.dart",
+    "lib/features/today/cards/body_signs.dart",
+    "lib/features/shared/opt_in_sheet.dart",
+    "test/features/u9/**"
+  ],
+  "U10": [
+    "lib/features/doctor/**",
+    "lib/features/today/cards/health_card.dart",
+    "lib/features/today/cards/notices.dart",
+    "lib/features/today/cards/for_you.dart",
+    "lib/features/today/cards/peri_today.dart",
+    "test/features/u10/**"
+  ],
+  "U11": [
+    "lib/features/visits/**",
+    "lib/features/contacts/**",
+    "lib/features/shared/ask_list.dart",
+    "lib/features/calendar/share_dates.dart",
+    "lib/features/shared/share_sheet.dart",
+    "test/features/u11/**"
+  ],
+  "U12": [
+    "lib/features/settings/views/reminders.dart",
+    "lib/features/settings/views/backup.dart",
+    "lib/features/settings/views/pin_settings.dart",
+    "lib/features/settings/views/install_help.dart",
+    "test/features/u12/**"
+  ],
+  "U13": [
+    "lib/features/weeks/weeks_page.dart",
+    "lib/features/weeks/weeks_view_model.dart",
+    "lib/features/weeks/labour_page.dart",
+    "lib/features/weeks/weeks_food_page.dart",
+    "lib/features/weeks/common.dart",
+    "lib/features/today/cards/pregnancy_home.dart",
+    "lib/features/settings/views/preg_settings.dart",
+    "lib/features/weeks/stop_sheets.dart",
+    "test/features/u13/**"
+  ],
+  "U14": [
+    "lib/features/settings/settings_page.dart",
+    "lib/features/settings/settings_view_model.dart",
+    "lib/features/settings/editable.dart",
+    "lib/features/settings/views/profile_view.dart",
+    "lib/features/settings/views/cycle_view.dart",
+    "lib/features/settings/views/display_view.dart",
+    "lib/features/settings/views/privacy_view.dart",
+    "lib/features/settings/views/erase_view.dart",
+    "lib/features/settings/views/mode_settings.dart",
+    "test/features/u14/**"
+  ],
+  "U15": [
+    "lib/features/settings/profile_sheet.dart",
+    "lib/features/shared/outlook_text.dart",
+    "lib/features/today/cards/first_period_card.dart",
+    "lib/features/calendar/family_check.dart",
+    "lib/features/settings/family_overview.dart",
+    "test/features/u15/**"
+  ],
+  "U16": [
+    "lib/features/welcome/**",
+    "lib/features/weeks/checks_page.dart",
+    "lib/features/weeks/moves_page.dart",
+    "lib/features/weeks/timer_page.dart",
+    "lib/features/weeks/checks_view_model.dart",
+    "lib/features/weeks/moves_view_model.dart",
+    "lib/features/weeks/timer_view_model.dart",
+    "test/features/u16/**"
+  ]
+}

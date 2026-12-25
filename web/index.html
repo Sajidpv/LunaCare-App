@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base href="$FLUTTER_BASE_HREF">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LunaCare</title>
+  <meta name="description" content="Private planner">
+  <meta name="referrer" content="no-referrer">
+  <meta name="copyright" content="© 2026 LunaCare. All rights reserved.">
+  <meta name="theme-color" content="#FFF0F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241019" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LunaCare">
+  <link rel="icon" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <!-- The splash: the outline of Today, painted from this file alone before any script of the
+       app arrives. lib/ui/layout.dart (Skeleton) draws the same thing: keep the two alike. -->
+  <style>
+    @font-face { font-family: BalooLatin; src: url(/assets/assets/fonts/BalooLatin-700.ttf); font-weight: 700; font-display: swap; }
+    :root { --bg: #fff0f5; --surface: #fff; --sunk: #fce0ea; --primary: #b0246b; --ink: #3d1630; color-scheme: light; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) { --bg: #241019; --surface: #33182a; --sunk: #1a0a12; --primary: #ff9cc6; --ink: #fbe7f0; color-scheme: dark; }
+    }
+    :root[data-theme=dark] { --bg: #241019; --surface: #33182a; --sunk: #1a0a12; --primary: #ff9cc6; --ink: #fbe7f0; color-scheme: dark; }
+    html, body { margin: 0; height: 100%; background: var(--bg); }
+    #splash { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; background: var(--bg); color: var(--ink); transition: opacity 220ms ease-out; font: 400 16px/1.5625 system-ui, sans-serif; }
+    #splash.done { opacity: 0; pointer-events: none; }
+    #splash > div { box-sizing: border-box; max-width: 560px; margin: 0 auto; padding: 48px 20px; display: flex; flex-direction: column; gap: 16px; }
+    .brand { text-align: center; font: 700 24px/1.5625 BalooLatin, system-ui, sans-serif; color: var(--primary); }
+    :root[data-discreet] .brand { visibility: hidden; }
+    .card { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 16px; border-radius: 20px; background: var(--surface); }
+    .card i { width: 80%; height: 16px; border-radius: 99px; background: var(--sunk); }
+    .card svg { width: 132px; height: 132px; fill: none; stroke: var(--sunk); stroke-width: 12; }
+    .card svg .run { stroke: var(--primary); stroke-linecap: round; stroke-dasharray: 60 317; transform-origin: center; animation: run 1.6s linear infinite; }
+    :root[data-discreet] .card svg .run { display: none; }
+    @keyframes run { to { transform: rotate(360deg); } }
+    #trouble { display: none; text-align: center; }
+    #splash.trouble #trouble { display: block; }
+    #splash.trouble .card, #splash:not(.trouble) #trouble { display: none; }
+    #trouble button { min-height: 48px; padding: 8px 24px; border: 0; border-radius: 99px; background: var(--primary); color: var(--bg); font: inherit; font-weight: 600; cursor: pointer; }
+    @media (prefers-reduced-motion: reduce) { #splash { transition: none; } .card svg .run { animation: none; display: none; } }
+  </style>
+  <script>
+    // Theme, language and discreet mode before the first paint (lib/data/store.dart writes them).
+    try {
+      var u = JSON.parse(localStorage.getItem('thinkal.ui') || '{}'), d = document.documentElement;
+      if (u.theme === 'light' || u.theme === 'dark') d.dataset.theme = u.theme;
+      if (u.lang === 'ml') d.lang = 'ml';
+      if (u.discreet) d.dataset.discreet = '';
+    } catch (e) {}
+    // The Next.js build's addresses ended in a slash; without it the part after # is kept.
+    if (location.pathname.length > 1 && location.pathname.slice(-1) === '/') {
+      history.replaceState(history.state, '', location.pathname.replace(/^\/+/, '/').replace(/\/+$/, '') + location.search + location.hash);
+    }
+    // The browser's install question can come before Flutter is up (lib/platform/device_web.dart).
+    window.lunaInstall = null;
+    addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.lunaInstall = e; });
+    // Flutter opens its links itself; the address in them is for screen readers and new tabs.
+    addEventListener('click', function (e) {
+      if (!e.ctrlKey && !e.metaKey && !e.shiftKey && e.target.closest && e.target.closest('flt-semantics-host a')) e.preventDefault();
+    }, true);
+    // Called after Flutter's first real frame (lib/platform/browser_web.dart).
+    window.lunaSplashDone = function () {
+      var s = document.getElementById('splash');
+      if (!s) return;
+      clearTimeout(window.lunaSlow);
+      s.classList.add('done');
+      setTimeout(function () { s.remove(); }, 260);
+    };
+    window.lunaTrouble = function () {
+      var s = document.getElementById('splash');
+      if (s) s.classList.add('trouble');
+    };
+    addEventListener('DOMContentLoaded', function () {
+      document.getElementById('again').addEventListener('click', function () { location.reload(); });
+      if (typeof WebAssembly !== 'object') return window.lunaTrouble();
+      // Not a failure on a slow line, but by now a way to try again helps.
+      window.lunaSlow = setTimeout(window.lunaTrouble, 45000);
+    });
+    addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') window.lunaTrouble(); }, true);
+  </script>
+</head>
+<body>
+  <div id="splash">
+    <div>
+      <div class="brand" lang="en">LunaCare</div>
+      <div class="card" aria-hidden="true">
+        <svg viewBox="0 0 132 132"><circle cx="66" cy="66" r="60"/><circle class="run" cx="66" cy="66" r="60"/></svg><i></i><i></i>
+      </div>
+      <div class="card" aria-hidden="true"><i></i><i></i></div>
+      <div id="trouble" role="alert">
+        <p lang="en">This is taking long. Check the connection, or update the browser. Nothing has been deleted.</p>
+        <p lang="ml">ഇതിന് കൂടുതൽ സമയം എടുക്കുന്നു. കണക്‌ഷൻ നോക്കുക, അല്ലെങ്കിൽ ബ്രൗസർ അപ്‌ഡേറ്റ് ചെയ്യുക. ഒന്നും ഡിലീറ്റ് ആയിട്ടില്ല.</p>
+        <button id="again" type="button">Refresh</button>
+      </div>
+    </div>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

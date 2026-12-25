@@ -1,0 +1,12 @@
+{
+  "en": {
+    "forbidden.title": "You can't open this page",
+    "forbidden.body": "This address is closed. Nothing has been changed.",
+    "forbidden.back": "Go to Today"
+  },
+  "ml": {
+    "forbidden.title": "ഈ പേജ് തുറക്കാൻ കഴിയില്ല",
+    "forbidden.body": "ഈ വിലാസം തുറക്കാൻ അനുവാദമില്ല. ഒന്നും മാറ്റിയിട്ടില്ല.",
+    "forbidden.back": "ഇന്നത്തെ പേജിലേക്ക്"
+  }
+}
